@@ -233,6 +233,15 @@ __`Relative=true`__ [ `true` | `false` ]
 > relative std devs, and a common variance scale factor will be estimated.
 > 
 
+__`Triangular=true`__ [ `true` | `false` ]
+> 
+> Run the filter in the triangular (generalized Schur) transformation of the backward
+> looking variables, as stored in the model solution; `false` means run it
+> in the original backward looking variables instead, which avoids
+> rounding errors amplified by a badly conditioned transformation matrix.
+> `Triangular=false` is available only for stationary models.
+> 
+
 __`Weighting=[ ]`__ [ numeric | empty ]
 > 
 > Weighting vector or matrix for prediction errors when

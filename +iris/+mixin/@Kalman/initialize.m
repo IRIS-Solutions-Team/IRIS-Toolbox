@@ -166,7 +166,22 @@ return
             if sum(inxStable)==1
                 Pa22 = Sa22 / (1 - s.Ta(inxStable, inxStable, 1).^2);
             else
-                Pa22 = covfun.lyapunov(s.Ta(inxStable, inxStable, 1), Sa22);
+                Ta22 = s.Ta(inxStable, inxStable, 1);
+                subdiag = diag(Ta22, -1);
+                if any(any(tril(Ta22, -2))) || any(subdiag(1:end-1) & subdiag(2:end))
+                    % Transition matrix not quasi-triangular (untransformed
+                    % state space); solve by doubling
+                    Pa22 = Sa22;
+                    for i = 1 : 100
+                        Pa22 = Pa22 + Ta22*Pa22*Ta22';
+                        Ta22 = Ta22*Ta22;
+                        if norm(Ta22, 1)<eps()
+                            break
+                        end
+                    end
+                else
+                    Pa22 = covfun.lyapunov(Ta22, Sa22);
+                end
                 Pa22 = (Pa22 + Pa22')/2;
             end
             PaReg(inxStable, inxStable) = Pa22;

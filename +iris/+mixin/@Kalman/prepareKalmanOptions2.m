@@ -72,6 +72,8 @@ arguments
     opt.Steady (1, :) cell = {"run", false}
     opt.CheckSteady (1, :) cell = {"run", false}
     opt.Solve (1, :) cell = {"run", true}
+
+    opt.Triangular (1, 1) logical = true
 end
 %)
 % >=R2019b
@@ -145,6 +147,8 @@ if isempty(ip)
     addParameter(ip, "Steady", {"run", false});
     addParameter(ip, "CheckSteady", {"run", false});
     addParameter(ip, "Solve", {"run", true});
+
+    addParameter(ip, "Triangular", true);
 end
 parse(ip, varargin{:});
 opt = ip.Results;

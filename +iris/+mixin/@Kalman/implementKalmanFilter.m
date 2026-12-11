@@ -199,6 +199,23 @@ function [obj, regOutp, outputData] = implementKalmanFilter(this, argin)
             ] = getIthKalmanSystem(this, v, requiredForward);
 
             %
+            % Untransformed state space: filter in the original backward
+            % looking variables instead of the triangular ones; the
+            % transformation matrix U can be badly conditioned
+            %
+            if ~opt.Triangular
+                if ~isa(this, 'model') || nz>0 || s.NumUnitRoots>0
+                    exception.error([
+                        "Kalman"
+                        "Option Triangular=false is available only for stationary models "
+                        "with no transition variables marked as observables. "
+                    ]);
+                end
+                [T, R, k, s.Z, s.H, d] = getSolutionMatrices(this, v, requiredForward, false);
+                s.U = eye(nb);
+            end
+
+            %
             % Transition variables marked for measurement
             %
             if nz>0
