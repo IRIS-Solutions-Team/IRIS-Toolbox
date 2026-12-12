@@ -237,9 +237,11 @@ __`Triangular=true`__ [ `true` | `false` ]
 > 
 > Run the filter in the triangular (generalized Schur) transformation of the backward
 > looking variables, as stored in the model solution; `false` means run it
-> in the original backward looking variables instead, which avoids
-> rounding errors amplified by a badly conditioned transformation matrix.
-> `Triangular=false` is available only for stationary models.
+> in the original backward looking variables instead, which can avoid
+> rounding errors that arise when the transformation mixes variables with
+> very different variances.
+> `Triangular=false` is available only for stationary models with no
+> transition variables declared as measurement variables.
 > 
 
 __`Weighting=[ ]`__ [ numeric | empty ]

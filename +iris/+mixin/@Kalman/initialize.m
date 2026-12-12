@@ -179,6 +179,12 @@ return
                             break
                         end
                     end
+                    if ~(norm(Ta22, 1)<eps()) || ~all(isfinite(Pa22(:)))
+                        exception.error([
+                            "Kalman"
+                            "Computing the asymptotic MSE of the initial condition failed to converge. "
+                        ]);
+                    end
                 else
                     Pa22 = covfun.lyapunov(Ta22, Sa22);
                 end
