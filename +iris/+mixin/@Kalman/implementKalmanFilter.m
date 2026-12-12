@@ -201,7 +201,7 @@ function [obj, regOutp, outputData] = implementKalmanFilter(this, argin)
             %
             % Untransformed state space: filter in the original backward
             % looking variables instead of the triangular ones; the
-            % transformation matrix U can be badly conditioned
+            % triangular coordinates can mix variables with very different variances
             %
             if ~opt.Triangular
                 if ~isa(this, 'model') || nz>0 || s.NumUnitRoots>0

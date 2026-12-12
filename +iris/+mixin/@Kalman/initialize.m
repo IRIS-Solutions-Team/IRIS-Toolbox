@@ -182,7 +182,8 @@ return
                     if ~(norm(Ta22, 1)<eps()) || ~all(isfinite(Pa22(:)))
                         exception.error([
                             "Kalman"
-                            "Computing the asymptotic MSE of the initial condition failed to converge. "
+                            "Computing the asymptotic MSE of the initial condition failed to converge "
+                            "or produced non-finite values. "
                         ]);
                     end
                 else
